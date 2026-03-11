@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Skin Type Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Personalised Skincare Guide</h1>
+        </header>
+        <nav>
+            <ul>
+            <li><a href="index.html">Home Page</a></li>
+            <li><a href="quiz.html">Skin Type Test</a></li>
+            <li><a href="dry.html">Your Skin Type</a></li>
+            <li><a href="products_dry.html">Products Recommendation</a></li>
+            <li><a href="references.html">References</a></li>
+            </ul>
+            </nav>
+            <main>
+
+                <form id="quiz-form">
+
+<h2>Please answer all questions:</h2>
+<div class="progress-container">
+    <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    
+    <p id="progress-text">Question 1 of 6</p>
+
+<!-- OIL -->
+<h3>1. How does your skin feel 1 hour after washing?</h3>
+<label><input type="radio" name="oil1" value="0" required> Fresh</label><br>
+<label><input type="radio" name="oil1" value="1"> Slightly oily</label><br>
+<label><input type="radio" name="oil1" value="2"> Oily in T-zone</label><br>
+<label><input type="radio" name="oil1" value="3"> Oily all over</label><br>
+
+<h3>2. Do you need blotting during the day?</h3>
+<label><input type="radio" name="oil2" value="0" required> Rarely</label><br>
+<label><input type="radio" name="oil2" value="1"> Sometimes</label><br>
+<label><input type="radio" name="oil2" value="2"> Often</label><br>
+<label><input type="radio" name="oil2" value="3"> Every day</label><br>
+
+<!-- DRY -->
+<h3>3. Do you feel tightness after washing?</h3>
+<label><input type="radio" name="dry1" value="0" required> No</label><br>
+<label><input type="radio" name="dry1" value="1"> Slightly</label><br>
+<label><input type="radio" name="dry1" value="2"> Noticeable</label><br>
+<label><input type="radio" name="dry1" value="3"> Severe</label><br>
+
+<h3>4. Do you experience flaking?</h3>
+<label><input type="radio" name="dry2" value="0" required> Never</label><br>
+<label><input type="radio" name="dry2" value="1"> Sometimes</label><br>
+<label><input type="radio" name="dry2" value="2"> Often</label><br>
+<label><input type="radio" name="dry2" value="3"> Always</label><br>
+
+<!-- SENSITIVE -->
+<h3>5. Do you have skin reaction when you use new products? </h3>
+<label><input type="radio" name="sen1" value="0" required> Never</label><br>
+<label><input type="radio" name="sen1" value="1"> Occasionally</label><br>
+<label><input type="radio" name="sen1" value="2"> Often</label><br>
+<label><input type="radio" name="sen1" value="3"> Always</label><br>
+
+<h3>6. Does your skin tend to turn red after weather changes, sun exposure, exercise, or washing your face?</h3>
+<label><input type="radio" name="sen2" value="0" required> No</label><br>
+<label><input type="radio" name="sen2" value="1"> Sometimes</label><br>
+<label><input type="radio" name="sen2" value="2"> Often</label><br>
+<label><input type="radio" name="sen2" value="3"> Very often</label><br><br>
+
+<button type="submit">Show My Result</button>
+
+</form>
+</main>
+<footer>
+     <p>© 2025 Skincare Guide Project</p>
+     </footer>
+<script src="js/quiz.js"></script>
+<script>
+
+    const questions = document.querySelectorAll("h3");
+    const radios = document.querySelectorAll("input[type=radio]");
+    const progressBar = document.getElementById("progress-bar");
+    const progressText = document.getElementById("progress-text");
+    
+    let answered = new Set();
+    
+    radios.forEach(radio => {
+    
+    radio.addEventListener("change", () => {
+    
+    answered.add(radio.name);
+    
+    let progress = (answered.size / 6) * 100;
+    
+    progressBar.style.width = progress + "%";
+    
+    progressText.innerText = "Answered " + answered.size + " of 6 questions";});});
+    
+    </script>
+<footer>
+    <p>© 2025 Skincare Guide Project</p>
+    <p>
+        <a href="references.html">References</a> |
+        <a href="#">Back to top</a>
+    </p>
+</footer>
+</body>
+</html>

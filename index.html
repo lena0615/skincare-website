@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Skincare Guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Intro Splash -->
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-content">
+            <div class="intro-circle">
+                <svg class="intro-leaf" viewBox="0 0 80 80" fill="none">
+                    <path d="M40 10 C20 25, 10 50, 40 70 C70 50, 60 25, 40 10Z" fill="rgba(255,255,255,0.9)"/>
+                    <path d="M40 20 C40 20, 40 60, 40 60" stroke="rgba(185,140,125,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M40 35 C32 28, 40 35, 40 35" stroke="rgba(185,140,125,0.4)" stroke-width="1" stroke-linecap="round"/>
+                    <path d="M40 45 C48 38, 40 45, 40 45" stroke="rgba(185,140,125,0.4)" stroke-width="1" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h1 class="intro-title">Personalised Skincare Guide</h1>
+            <p class="intro-subtitle">Discover your skin, embrace your glow</p>
+            <div class="intro-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <h1>Personalised Skincare Guide</h1>
+    </header>
+
+    <div class="guideline-section">
+        <h2 class="guideline-title">How to Use This Website</h2>
+        <div class="guideline-wrapper">
+            <button class="guideline-arrow guideline-arrow-left" onclick="scrollGuideline(-1)">&#8249;</button>
+            <div class="guideline-cards">
+
+                <a href="index.html" class="guideline-card">
+                    <div class="guideline-number">1</div>
+                    <h3>Home Page</h3>
+                    <p>Introduction to this skincare website and guidance on how to explore the features.</p>
+                </a>
+
+                <a href="quiz.html" class="guideline-card">
+                    <div class="guideline-number">2</div>
+                    <h3>Skin Type Test</h3>
+                    <p>Take the interactive quiz to identify your personal skin type.</p>
+                </a>
+
+                <a href="oil.html" class="guideline-card">
+                    <div class="guideline-number">3</div>
+                    <h3>Skin Type Analysis</h3>
+                    <p>Learn about different skin types, their characteristics and suitable ingredients.</p>
+                </a>
+
+                <a href="products_oily.html" class="guideline-card">
+                    <div class="guideline-number">4</div>
+                    <h3>Product Recommendation</h3>
+                    <p>Explore recommended skincare products for different skin types.</p>
+                </a>
+
+                <a href="references.html" class="guideline-card">
+                    <div class="guideline-number">5</div>
+                    <h3>References</h3>
+                    <p>View the sources used for skincare information and product research.</p>
+                </a>
+
+            </div>
+            <button class="guideline-arrow guideline-arrow-right" onclick="scrollGuideline(1)">&#8250;</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+
+        <section>
+            <h2>About This Website</h2>
+            <section>
+
+                <h2>Skin Type Comparison</h2>
+                
+                <table class="comparison-table">
+                
+                <tr>
+                
+                <th>Skin Type</th>
+                <th>Main Characteristics</th>
+                <th>Common Concerns</th>
+                
+                </tr>
+                
+                <tr>
+                
+                <td>Oily</td>
+                <td>Higher sebum production</td>
+                <td>Shine, enlarged pores, acne</td>
+                
+                </tr>
+                
+                <tr>
+                
+                <td>Dry</td>
+                <td>Low oil production</td>
+                <td>Tightness, flaking, dullness</td>
+                
+                </tr>
+                
+                <tr>
+                
+                <td>Sensitive</td>
+                <td>Easily irritated skin</td>
+                <td>Redness, stinging, reactions to products</td>
+                
+                </tr>
+                
+                <tr>
+                
+                <td>Combination</td>
+                <td>Oily T-zone and dry cheeks</td>
+                <td>Shine in T-zone but dryness in other areas</td>
+                
+                </tr>
+                
+                </table>
+                
+                </section>
+            <p>
+                This website is designed to help users understand their skin type 
+                and discover suitable skincare ingredients based on their needs.
+            </p>
+            <p>
+                By completing a short interactive test, you will receive 
+                personalised guidance about recommended and avoidable ingredients.
+            </p>
+        </section>
+
+        <section>
+            <h2>Start Your Skin Type Test</h2>
+            <p>
+                Click the button below to begin the quiz and find out your skin type.
+            </p>
+            <a href="quiz.html">
+                <button class="start-btn">Start the Test</button>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Skincare Guide Project</p>
+        <p>
+            <a href="references.html">References</a> |
+            <a href="#">Back to top</a>
+        </p>
+    </footer>
+
+    <script>
+    // Intro animation
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            var overlay = document.getElementById('introOverlay');
+            overlay.classList.add('intro-fadeout');
+            overlay.addEventListener('transitionend', function() {
+                overlay.style.display = 'none';
+            });
+        }, 3200);
+    });
+
+    function scrollGuideline(direction) {
+        const container = document.querySelector('.guideline-cards');
+        const cardWidth = container.querySelector('.guideline-card').offsetWidth + 25;
+        container.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+    }
+    </script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
